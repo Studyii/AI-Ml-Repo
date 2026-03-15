@@ -1,0 +1,40 @@
+project:
+  name: "AI-ML-Pipeline"
+  version: "1.0.0"
+  seed: 42
+
+data:
+  dataset: "iris"           # iris | mnist | custom
+  test_size: 0.2
+  val_size: 0.1
+  batch_size: 32
+  num_workers: 4
+  normalize: true
+
+model:
+  type: "neural_network"    # neural_network | random_forest | svm | xgboost
+  hidden_layers: [128, 64, 32]
+  dropout: 0.3
+  activation: "relu"
+
+training:
+  epochs: 50
+  learning_rate: 0.001
+  optimizer: "adam"         # adam | sgd | rmsprop
+  scheduler: "cosine"       # cosine | step | none
+  early_stopping_patience: 10
+  checkpoint_dir: "checkpoints"
+
+evaluation:
+  metrics: ["accuracy", "f1", "precision", "recall"]
+  save_plots: true
+  plots_dir: "outputs/plots"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  model_path: "checkpoints/best_model.pt"
+
+mlflow:
+  tracking_uri: "mlruns"
+  experiment_name: "ai-ml-pipeline"

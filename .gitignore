@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+.venv/
+checkpoints/
+outputs/
+mlruns/
+*.pt
+*.pkl
+*.log
+.ipynb_checkpoints/
